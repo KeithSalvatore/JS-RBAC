@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard | Access Control</title>
+  <link rel="stylesheet" href="../css/staff.css">
+</head>
+<body class="dashboard-page">
+  <main class="dashboard-wrap">
+    <header class="topbar">
+      <div class="topbar-brand"><div class="brand-mark">◆</div> ACCESS<span class="brand-light">CONTROL</span></div>
+      <div class="topbar-right">
+        <span class="user-label" id="current-user"></span>
+        <button class="logout-button" id="logout" type="button">Log out ↗</button>
+      </div>
+    </header>
+    <section class="dashboard-main">
+      <span class="role-pill">◆ Staff member</span>
+      <h1>Staff Dashboard</h1>
+      <p class="dashboard-subtitle">Welcome to your staff workspace. You are signed in with staff-level access.</p>
+      <section class="dashboard-panel">
+        <h2 class="panel-heading">Staff workspace</h2>
+        <p class="panel-copy">This area is reserved for staff tools, assigned tasks, and daily work activities.</p>
+        <div class="info-grid">
+          <article class="info-card"><span>ACCOUNT ROLE</span><strong>Staff</strong></article>
+          <article class="info-card"><span>ACCESS LEVEL</span><strong>Staff access</strong></article>
+          <article class="info-card"><span>SESSION STATUS</span><strong>Active</strong></article>
+        </div>
+      </section>
+      <p class="dashboard-note">ROLE-BASED ACCESS CONTROL · STAFF AREA</p>
+    </section>
+  </main>
+  <script src="../js/auth.js"></script>
+  <script src="../js/fog.js"></script>
+  <script>
+    const session = requireRole("staff");
+    if (session) document.getElementById("current-user").textContent = "Signed in as " + session.username;
+    document.getElementById("logout").addEventListener("click", logout);
+  </script>
+</body>
+</html>
